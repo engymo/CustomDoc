@@ -5,7 +5,6 @@ import {
   getCategoryNameById
 } from '../../../../../utils/draftHelpers';
 
-import DraftCard from './DraftCard';
 import { errorAlert, confirmAlert } from '../../../../../utils/alerts';
 import {
   Card,
@@ -15,6 +14,7 @@ import {
   Skeleton,
   message
 } from 'antd';
+
 import MyDraftsTable from './components/MyDraftsTable';
 import { EditOutlined } from '@ant-design/icons';
 
@@ -85,22 +85,6 @@ const MyDrafts = ({ user, templates, categories, handleEditTemplate }) => {
         }
       }
     });
-  };
-
-  const renderDraftItem = (template) => {
-    const formattedTemplate = formatTemplateData(template);
-
-    return (
-      <List.Item key={template.id}>
-        <DraftCard
-          template={template}
-          formattedTemplate={formattedTemplate}
-          getCategoryNameById={(id) => getCategoryNameById(id, categories)}
-          onReview={handleEditTemplate}
-          onDelete={handleDeleteTemplate}
-        />
-      </List.Item>
-    );
   };
 
   return (
